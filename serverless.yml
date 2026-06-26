@@ -1,0 +1,220 @@
+service: comunired-api
+
+plugins:
+  - serverless-dynamodb-local
+  - serverless-s3-local
+  - serverless-offline
+
+custom:
+  projectName: comunired
+  serverless-offline:
+    httpPort: 4000
+    noAuth: true
+  dynamodb:
+    stages:
+      - dev
+      - prod
+    start:
+      port: 8000
+      inMemory: true
+      migrate: true
+      seed: true
+    seed:
+      dev:
+        sources:
+          - table: ${self:custom.projectName}-users-${self:provider.stage}
+            sources: [./src/seeds/users.json]
+  s3:
+    host: localhost
+    port: 4569
+    directory: ./buckets
+
+package:
+  individually: true
+  patterns:
+    - "!**"
+    - "src/**"
+    - "package.json"
+    - "!terraform/**"
+    - "!.terraform/**"
+    - "!.dynamodb/**"
+    - "!buckets/**"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: ${opt:stage, 'prod'}
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:GetItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:Query
+            - dynamodb:Scan
+          Resource:
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-users-${self:provider.stage}"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-publications-${self:provider.stage}"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-publications-${self:provider.stage}/index/*"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-comments-${self:provider.stage}"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-comments-${self:provider.stage}/index/*"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-likes-${self:provider.stage}"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-notifications-${self:provider.stage}"
+            - "arn:aws:dynamodb:${self:provider.region}:*:table/${self:custom.projectName}-notifications-${self:provider.stage}/index/*"
+        - Effect: Allow
+          Action:
+            - s3:PutObject
+          Resource:
+            - "arn:aws:s3:::${self:custom.projectName}-media-storage-${self:provider.stage}/*"
+  httpApi:
+    cors: true
+    authorizers:
+      serviceAuthorizer:
+        type: jwt
+        identitySource: $request.header.Authorization
+        issuerUrl: 
+          Fn::Join:
+            - ""
+            - - "https://cognito-idp."
+              - ${self:provider.region}
+              - ".amazonaws.com/"
+              - "us-east-1_Tib3xMk2L" 
+        audience:
+          - "4geq8qheqvrapneafq5pqgga1f"
+
+  environment:
+    USERS_TABLE: ${self:custom.projectName}-users-${self:provider.stage}
+    PUBLICATIONS_TABLE: ${self:custom.projectName}-publications-${self:provider.stage}
+    COMMENTS_TABLE: ${self:custom.projectName}-comments-${self:provider.stage}
+    LIKES_TABLE: ${self:custom.projectName}-likes-${self:provider.stage}
+    NOTIFICATIONS_TABLE: ${self:custom.projectName}-notifications-${self:provider.stage}
+    MEDIA_BUCKET: ${self:custom.projectName}-media-storage-${self:provider.stage}
+
+functions:
+  # USERS
+  createUser:
+    handler: src/handlers/users.create
+    events:
+      - httpApi: { path: /user/create, method: post }
+  updateUser:
+    handler: src/handlers/users.update
+    events:
+      - httpApi: { path: /user/update, method: post, authorizer: serviceAuthorizer }
+  deleteAccount:
+    handler: src/handlers/users.delete
+    events:
+      - httpApi: { path: /user/delete, method: post, authorizer: serviceAuthorizer }
+  updateFcmToken:
+    handler: src/handlers/users.updateFcmToken
+    events:
+      - httpApi: { path: /user/fcm-token/update, method: post, authorizer: serviceAuthorizer }
+
+  # PUBLICATIONS
+  listPublications:
+    handler: src/handlers/publications.list
+    events:
+      - httpApi: { path: /publications/list-publications, method: get }
+      - httpApi: { path: /publications/list-publications-user-auth, method: get, authorizer: serviceAuthorizer }
+  createPublication:
+    handler: src/handlers/publications.create
+    events:
+      - httpApi: { path: /publications/create, method: post, authorizer: serviceAuthorizer }
+  deletePublication:
+    handler: src/handlers/publications.delete
+    events:
+      - httpApi: { path: /publications/delete, method: post, authorizer: serviceAuthorizer }
+  editPublication:
+    handler: src/handlers/publications.edit
+    events:
+      - httpApi: { path: /publications/edit, method: post, authorizer: serviceAuthorizer }
+  getPublication:
+    handler: src/handlers/publications.get
+    events:
+      - httpApi: { path: /publications/list-publication, method: get }
+      - httpApi: { path: /publications/list-publication-user-auth, method: get, authorizer: serviceAuthorizer }
+  sharePublication:
+    handler: src/handlers/publications.share
+    events:
+      - httpApi: { path: /publications/share-publication, method: post, authorizer: serviceAuthorizer }
+  listUserPublications:
+    handler: src/handlers/publications.listByUser
+    events:
+      - httpApi: { path: /publications/list-user-publications, method: post }
+      - httpApi: { path: /publications/list-user-publications-user-auth, method: post, authorizer: serviceAuthorizer }
+
+  # COMMENTS
+  listComments:
+    handler: src/handlers/comments.list
+    events:
+      - httpApi: { path: /comment/list, method: get }
+  createComment:
+    handler: src/handlers/comments.create
+    events:
+      - httpApi: { path: /comment/create, method: post, authorizer: serviceAuthorizer }
+  deleteComment:
+    handler: src/handlers/comments.delete
+    events:
+      - httpApi: { path: /comment/delete, method: post, authorizer: serviceAuthorizer }
+  editComment:
+    handler: src/handlers/comments.edit
+    events:
+      - httpApi: { path: /comment/edit, method: post, authorizer: serviceAuthorizer }
+
+  # SOCIAL (LIKES)
+  likePublication:
+    handler: src/handlers/social.like
+    events:
+      - httpApi: { path: /like/create, method: post, authorizer: serviceAuthorizer }
+  unlikePublication:
+    handler: src/handlers/social.unlike
+    events:
+      - httpApi: { path: /like/delete, method: post, authorizer: serviceAuthorizer }
+
+  # NOTIFICATIONS
+  listNotifications:
+    handler: src/handlers/notifications.list
+    events:
+      - httpApi: { path: /account/messages, method: get, authorizer: serviceAuthorizer }
+  readNotification:
+    handler: src/handlers/notifications.read
+    events:
+      - httpApi: { path: /notification/read, method: post, authorizer: serviceAuthorizer }
+  deleteAllNotifications:
+    handler: src/handlers/notifications.deleteAll
+    events:
+      - httpApi: { path: /notification/delete-all, method: post, authorizer: serviceAuthorizer }
+
+  # SEARCH
+  searchResources:
+    handler: src/handlers/search.list
+    events:
+      - httpApi: { path: /search/search-resources, method: get }
+      - httpApi: { path: /search/search-resources-user-auth, method: get, authorizer: serviceAuthorizer }
+
+  # ADMIN
+  makeModerator:
+    handler: src/handlers/admin.makeModerator
+    events:
+      - httpApi: { path: /admin/make-moderator, method: post, authorizer: serviceAuthorizer }
+  removeModerator:
+    handler: src/handlers/admin.removeModerator
+    events:
+      - httpApi: { path: /admin/remove-moderator, method: post, authorizer: serviceAuthorizer }
+  banUser:
+    handler: src/handlers/admin.banUser
+    events:
+      - httpApi: { path: /admin/ban-user, method: post, authorizer: serviceAuthorizer }
+  unbanUser:
+    handler: src/handlers/admin.unbanUser
+    events:
+      - httpApi: { path: /admin/unban-user, method: post, authorizer: serviceAuthorizer }
+
+  # MEDIA
+  getPresignedUrl:
+    handler: src/handlers/media.getPresignedUrl
+    events:
+      - httpApi: { path: /presigned/push-resource, method: post, authorizer: serviceAuthorizer }

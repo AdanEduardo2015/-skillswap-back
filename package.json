@@ -1,0 +1,26 @@
+{
+  "name": "comunired-back",
+  "version": "1.0.0",
+  "description": "Backend para Comuni-red reconstruido",
+  "main": "index.js",
+  "scripts": {
+    "start": "serverless offline start",
+    "db:install": "serverless dynamodb install",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "^4.1.0",
+    "jest": "^30.4.2",
+    "serverless": "^3.0.0",
+    "serverless-dynamodb-local": "^0.2.40",
+    "serverless-offline": "8.8.0",
+    "serverless-s3-local": "^0.6.0"
+  }
+}
