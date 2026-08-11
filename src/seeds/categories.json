@@ -1,0 +1,178 @@
+[
+  {
+    "id": "tecnologia",
+    "name": "Tecnología",
+    "description": "Contenido sobre herramientas digitales, computación y novedades tecnológicas.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "programacion",
+    "name": "Programación",
+    "description": "Tutoriales de código, desarrollo web, aplicaciones móviles y software.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "matematicas",
+    "name": "Matemáticas",
+    "description": "Lecciones y resolución de ejercicios de álgebra, geometría, cálculo y lógica.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "ciencia",
+    "name": "Ciencia",
+    "description": "Divulgación científica, experimentos y temas de ciencias naturales.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "idiomas",
+    "name": "Idiomas",
+    "description": "Recursos para aprender, practicar y mejorar habilidades de comunicación en otros idiomas.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "negocios_finanzas",
+    "name": "Negocios y Finanzas",
+    "description": "Estrategias empresariales, administración, inversiones y finanzas personales.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "diseno_arte",
+    "name": "Diseño y Arte",
+    "description": "Técnicas de ilustración, diseño gráfico, UI/UX y expresión artística.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "musica",
+    "name": "Música",
+    "description": "Clases de instrumentos, teoría musical, producción de audio y canto.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "cocina",
+    "name": "Cocina",
+    "description": "Recetas, técnicas culinarias, repostería y gastronomía.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "salud_fitness",
+    "name": "Salud y Fitness",
+    "description": "Rutinas de ejercicio, bienestar físico, nutrición y hábitos saludables.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "mecanica",
+    "name": "Mecánica",
+    "description": "Mantenimiento, reparación y funcionamiento de sistemas mecánicos y automotrices.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "fotografia",
+    "name": "Fotografía",
+    "description": "Consejos de iluminación, composición, edición y manejo de cámaras.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "educacion",
+    "name": "Educación",
+    "description": "Métodos de estudio, pedagogía y recursos de enseñanza en general.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "videojuegos",
+    "name": "Videojuegos",
+    "description": "Desarrollo de juegos, diseño de niveles, motores gráficos y tutoriales.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "manualidades",
+    "name": "Manualidades",
+    "description": "Proyectos de bricolaje, proyectos DIY (Hazlo tú mismo) y artesanías.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "marketing",
+    "name": "Marketing",
+    "description": "Estrategias de posicionamiento, redes sociales, ventas y publicidad digital.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "derecho",
+    "name": "Derecho",
+    "description": "Conceptos legales, leyes, trámites y orientación jurídica básica.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "psicologia",
+    "name": "Psicología",
+    "description": "Desarrollo personal, comportamiento humano, salud mental y bienestar emocional.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "quimica",
+    "name": "Química",
+    "description": "Reacciones químicas, elementos, laboratorio y propiedades de la materia.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "fisica",
+    "name": "Física",
+    "description": "Principios mecánicos, termodinámica, energía y fenómenos naturales.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "medicina",
+    "name": "Medicina",
+    "description": "Contenido informativo sobre salud médica, anatomía y primeros auxilios.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "id": "reparacion_dispositivos",
+    "name": "Reparación de Dispositivos",
+    "description": "Guías prácticas para reparar teléfonos, computadoras y equipos electrónicos.",
+    "isActive": true,
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "updatedAt": "2026-05-24T00:00:00.000Z"
+  }
+]

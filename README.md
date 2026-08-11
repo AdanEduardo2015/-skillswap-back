@@ -1,37 +1,76 @@
-# Comuni-red Backend Reconstruido
+# SkillSwap Backend
 
-Este proyecto contiene la infraestructura y el código base para revivir el backend de Comuni-red.
+Backend serverless para SkillSwap. El codigo fuente vive en `src/**/*.ts`, se compila a `dist/**/*.js` y las Lambdas ejecutan JavaScript compilado.
+
+## Documentacion
+
+- [API](docs/API.md): endpoints, parametros, payloads y autenticacion requerida.
+- [Modelos de datos](docs/DATA_MODEL.md): tablas DynamoDB, indices y campos principales.
+- [Autenticacion y permisos](docs/AUTH_AND_PERMISSIONS.md): roles, JWT, usuarios baneados y reglas de acceso.
+- [Operacion](docs/OPERATIONS.md): ejecucion local, despliegue, variables, pruebas e infraestructura.
 
 ## Estructura
-- `/terraform`: Definición de la infraestructura permanente (Cognito, DynamoDB, S3).
-- `/src`: Código de las funciones Lambda (Node.js).
-- `serverless.yml`: Configuración del despliegue de la API y funciones.
 
-## Entorno 100% Offline
+- `src/handlers`: funciones Lambda por dominio.
+- `src/utils`: utilidades compartidas de auth, respuestas, validacion y notificaciones.
+- `src/seeds`: datos iniciales para entorno local.
+- `terraform`: infraestructura permanente de AWS.
+- `serverless.yml`: API y Lambdas. Las tablas DynamoDB, Cognito y S3 permanentes se crean con Terraform.
 
-El proyecto está configurado para emular AWS completamente en local:
+## Inicio rapido
 
-1. **Instalar dependencias**: `npm install`.
-2. **Instalar DynamoDB Local**: `npm run db:install`.
-3. **Iniciar todo**: `npm start`.
+```bash
+npm install
+npm run db:install
+npm start
+```
 
-Esto levantará:
-- **API Gateway**: `http://localhost:4000`
-- **DynamoDB Local**: `http://localhost:8000` (con una interfaz en memoria y migración automática de tablas).
-- **S3 Local**: `http://localhost:4569` (los archivos se guardarán en la carpeta `./buckets`).
+Servicios locales:
 
-### Datos de Prueba (Seeds)
-Al iniciar, se cargará automáticamente el archivo `src/seeds/users.json` en la tabla local de usuarios.
+- API Gateway: `http://localhost:4000`
 
-1. **Infraestructura (Terraform)**:
-   - Entra en `terraform/`.
-   - Ejecuta `terraform init` y `terraform apply`.
-   - Copia los outputs (User Pool ID, Client ID).
+Por defecto `npm start` ejecuta la API en localhost usando las tablas AWS creadas por Terraform. Para usar DynamoDB Local define `DYNAMODB_LOCAL_ENABLED=true` o `DYNAMODB_ENDPOINT=http://localhost:8000`.
 
-2. **Backend (Serverless)**:
-   - Actualiza el `serverless.yml` con los IDs obtenidos de Terraform.
-   - Ejecuta `npm install`.
-   - Ejecuta `serverless deploy`.
+## Comandos principales
 
-3. **Frontend**:
-   - Actualiza `src/awsConfig.ts` y `src/utils/GlobalVariables.tsx` con la nueva URL de la API y los IDs de Cognito.
+- `npm run build`: compila TypeScript a `dist`.
+- `npm run typecheck`: valida tipos sin emitir archivos.
+- `npm test`: compila y ejecuta Jest.
+- `npm run package`: compila y empaqueta Serverless.
+- `npm run db:start`: inicia DynamoDB Local para `dev`.
+
+## Configuracion minima
+
+Serverless acepta valores por `--param` o variables de entorno:
+
+- `PROJECT_NAME`: nombre base de recursos. Default: `skillswap`.
+- `COGNITO_USER_POOL_ID`: User Pool ID usado por el authorizer JWT.
+- `COGNITO_USER_POOL_CLIENT_ID`: App Client ID usado como audience JWT.
+- `CORS_ALLOWED_ORIGIN`: origen permitido por CORS. Default local: `*`.
+- `DYNAMODB_LOCAL_ENABLED`: usa DynamoDB Local solo cuando vale `true`.
+- `DYNAMODB_ENDPOINT`: endpoint DynamoDB custom; si existe, fuerza cliente local/custom.
+
+Ejemplo:
+
+```bash
+npx serverless deploy --stage prod --param="cognitoUserPoolId=us-east-1_xxxxx" --param="cognitoUserPoolClientId=yyyyy" --param="corsAllowedOrigin=https://app.skillswap.com"
+```
+
+Terraform acepta:
+
+- `project_name`
+- `environment`
+- `aws_region`
+- `cors_allowed_origins`
+- `cognito_callback_urls`
+- `cognito_logout_urls`
+
+Ejemplo:
+
+```bash
+cd terraform
+terraform init
+terraform apply -var="environment=prod" -var='cors_allowed_origins=["https://app.skillswap.com"]'
+```
+
+Usa los outputs `user_pool_id` y `user_pool_client_id` como parametros de Serverless para `prod`.
